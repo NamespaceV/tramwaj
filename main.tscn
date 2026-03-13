@@ -50,5 +50,14 @@ text = "space to reset"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="CharacterBody2D" parent="." unique_id=392992992 instance=ExtResource("3_h2yge")]
+[node name="enemy" parent="." unique_id=392992992 instance=ExtResource("3_h2yge")]
 position = Vector2(331, 208)
+
+[node name="enemy2" parent="." unique_id=91055571 instance=ExtResource("3_h2yge")]
+position = Vector2(750, 138)
+
+[node name="enemy3" parent="." unique_id=938462002 instance=ExtResource("3_h2yge")]
+position = Vector2(135, 499)
+
+[node name="enemy4" parent="." unique_id=2085893766 instance=ExtResource("3_h2yge")]
+position = Vector2(857, 391)
