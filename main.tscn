@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://be0iqi0fpiwlp"]
+
+[ext_resource type="Script" uid="uid://do3dq73wo1s0b" path="res://main.gd" id="1_0xm2m"]
+[ext_resource type="Script" uid="uid://c3f7t6cl4gwcm" path="res://player.gd" id="1_ig7tw"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7dm0k"]
+
+[node name="Node2D" type="Node2D" unique_id=402620060]
+script = ExtResource("1_0xm2m")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=2025432200]
+offset_right = 1150.0
+offset_bottom = 651.0
+color = Color(0.16469999, 0.61, 0.25376, 1)
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=467012887]
+position = Vector2(579, 440)
+motion_mode = 1
+script = ExtResource("1_ig7tw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=54107631]
+shape = SubResource("RectangleShape2D_7dm0k")
+
+[node name="ColorRect" type="ColorRect" parent="CharacterBody2D" unique_id=2027490335]
+offset_left = -11.0
+offset_top = -10.0
+offset_right = 12.0
+offset_bottom = 11.0
+color = Color(0.29274005, 0.14790002, 0.51, 1)
