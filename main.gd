@@ -23,7 +23,7 @@ func _process(_delta: float) -> void:
 var points = -10
 
 func spawn():
-	if not $player:
+	if not get_node_or_null("player"):
 		return
 	$player.SPEED += 10
 	points += 10
