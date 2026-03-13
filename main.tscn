@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://do3dq73wo1s0b" path="res://main.gd" id="1_0xm2m"]
 [ext_resource type="PackedScene" uid="uid://c6l8st7euqybv" path="res://player/player.tscn" id="2_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://ctcpqer7dsiux" path="res://enemy/enemy.tscn" id="3_h2yge"]
 
 [node name="Node2D" type="Node2D" unique_id=402620060]
 script = ExtResource("1_0xm2m")
@@ -48,3 +49,6 @@ theme_override_font_sizes/font_size = 100
 text = "space to reset"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="CharacterBody2D" parent="." unique_id=392992992 instance=ExtResource("3_h2yge")]
+position = Vector2(331, 208)

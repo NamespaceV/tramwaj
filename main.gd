@@ -9,8 +9,9 @@ func _ready() -> void:
 	spawn()
 
 
-func _process(delta: float) -> void:
-	if not $player:
+func _process(_delta: float) -> void:
+	if not get_node_or_null("player"):
+		$gameover.show()
 		if Input.is_action_just_pressed("ui_accept"):
 			get_tree().reload_current_scene()
 		return
@@ -18,7 +19,6 @@ func _process(delta: float) -> void:
 	if $player.position.x < 0 or $player.position.x > SCREEN_W \
 			or $player.position.y < 0 or $player.position.y > SCREEN_H:
 		$player.queue_free()
-		$gameover.show()
 	
 var points = -10
 
