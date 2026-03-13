@@ -1,19 +1,36 @@
 extends Node2D
 
 
-# Called when the node enters the scene tree for the first time.
+const SCREEN_W = 1125.0
+const SCREEN_H = 648.0
+
+
 func _ready() -> void:
 	spawn()
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	pass
+	if not $player:
+		if Input.is_action_just_pressed("ui_accept"):
+			get_tree().reload_current_scene()
+		return
+
+	if $player.position.x < 0 or $player.position.x > SCREEN_W \
+			or $player.position.y < 0 or $player.position.y > SCREEN_H:
+		$player.queue_free()
+		$gameover.show()
+	
+var points = -10
 
 func spawn():
+	if not $player:
+		return
+	$player.SPEED += 10
+	points += 10
+	$Points.text = str (points)
 	var pos = Vector2()
-	pos.x = randf_range(0, 200)
-	pos.y = randf_range(0, 200)
+	pos.x = randf_range(0, SCREEN_W)
+	pos.y = randf_range(0, SCREEN_H)
 	var s = load("res://pickup/pickup.tscn") as PackedScene
 	var n = s.instantiate() as Node2D
 	n.position = pos

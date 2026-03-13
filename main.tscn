@@ -1,9 +1,7 @@
 [gd_scene format=3 uid="uid://be0iqi0fpiwlp"]
 
 [ext_resource type="Script" uid="uid://do3dq73wo1s0b" path="res://main.gd" id="1_0xm2m"]
-[ext_resource type="Script" uid="uid://c3f7t6cl4gwcm" path="res://player.gd" id="1_ig7tw"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_7dm0k"]
+[ext_resource type="PackedScene" uid="uid://c6l8st7euqybv" path="res://player/player.tscn" id="2_0xm2m"]
 
 [node name="Node2D" type="Node2D" unique_id=402620060]
 script = ExtResource("1_0xm2m")
@@ -13,17 +11,40 @@ offset_right = 1150.0
 offset_bottom = 651.0
 color = Color(0.16469999, 0.61, 0.25376, 1)
 
-[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=467012887]
+[node name="player" parent="." unique_id=703003101 instance=ExtResource("2_0xm2m")]
 position = Vector2(579, 440)
-motion_mode = 1
-script = ExtResource("1_ig7tw")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=54107631]
-shape = SubResource("RectangleShape2D_7dm0k")
+[node name="Points" type="Label" parent="." unique_id=2059374568]
+offset_left = 51.0
+offset_top = 42.0
+offset_right = 1079.0
+offset_bottom = 580.0
+theme_override_colors/font_color = Color(0.051299997, 0.19, 0.07904, 1)
+theme_override_font_sizes/font_size = 200
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="ColorRect" type="ColorRect" parent="CharacterBody2D" unique_id=2027490335]
-offset_left = -11.0
-offset_top = -10.0
-offset_right = 12.0
-offset_bottom = 11.0
-color = Color(0.29274005, 0.14790002, 0.51, 1)
+[node name="gameover" type="Label" parent="." unique_id=343213059]
+visible = false
+offset_left = 54.0
+offset_top = -172.0
+offset_right = 1082.0
+offset_bottom = 366.0
+theme_override_colors/font_color = Color(0.051299997, 0.19, 0.07904, 1)
+theme_override_font_sizes/font_size = 200
+text = "game over"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="gameover2" type="Label" parent="gameover" unique_id=47466840]
+layout_mode = 0
+offset_left = -134.0
+offset_top = 430.0
+offset_right = 1216.0
+offset_bottom = 968.0
+theme_override_colors/font_color = Color(0.051299997, 0.19, 0.07904, 1)
+theme_override_font_sizes/font_size = 100
+text = "space to reset"
+horizontal_alignment = 1
+vertical_alignment = 1
